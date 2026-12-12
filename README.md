@@ -1,154 +1,145 @@
 # Text Sentiment and Emotion Analysis Using NLP and Machine Learning
 
-A clean, reliable academic Natural Language Processing (NLP) and Machine Learning mini project designed to analyze, classify, and visualize text sentiments and multi-class emotions from sentences and dataset files.
-
----
+A Django-based web application that uses Natural Language Processing (NLP) and Machine Learning techniques to analyze text, identify sentiment, and detect emotions.
 
 ## 📌 Project Overview
 
-This project provides an end-to-end NLP system for evaluating textual sentiment polarities (**Positive**, **Neutral**, **Negative**) and fine-grained emotional tones (**Happiness**, **Love**, **Worry**, **Sadness**, **Hate**).
+The project analyzes English sentences and text to identify three sentiment categories:
 
-Built with **Django**, **Scikit-learn**, **NLTK**, and **TextBlob**, the system features robust input validation to prevent meaningless gibberish from being misclassified, an educational 10-stage text preprocessing pipeline, CSV dataset batch analysis with PDF export, and an interactive sentiment quiz.
+- Positive
+- Negative
+- Neutral
 
----
+It also identifies five emotional categories:
 
-## 🚀 Key Modules
+- Happiness
+- Love
+- Worry
+- Sadness
+- Hate
 
-### 1. ✍️ Manual Text Analysis
-* Enter or paste any English sentence or social media text.
-* Classifies **Sentiment** (`Positive`, `Neutral`, `Negative`) with confidence score.
-* Identifies **Emotion** (`Happiness`, `Love`, `Worry`, `Sadness`, `Hate`) with confidence thresholding (avoids forcing "Worry" on neutral text).
-* **Linguistic Validation Layer**: Rejects random gibberish strings (e.g., `vdyqwgfubecjbhjcvyew`, `asdfghjkl`, repetitive characters, or symbols) and displays a clear advisory alert: *"Please enter meaningful text or a valid sentence."*
+The application provides an interactive web interface where users can enter text and explore different NLP features.
 
-### 2. 📂 CSV Dataset Analysis
-* Upload any `.csv` file containing text comments or reviews.
-* Automatically detects the appropriate text column (`text`, `content`, `tweet`, `comment`, `sentence`, `message`).
-* Batch-evaluates sentiments and emotions.
-* Displays interactive distribution donut and bar charts.
-* Provides a one-click **Export PDF Report** for academic documentation.
+## 🚀 Key Features
 
-### 3. ⚙️ NLP Preprocessing Pipeline (10 Educational Stages)
-* Visualizes the step-by-step transformation of raw text into structured tokens:
-  1. **Raw Text** (Input)
-  2. **Lowercase Conversion**
-  3. **URL & Mention Removal**
-  4. **Punctuation / Special Characters Removal**
-  5. **Emoji Processing**
-  6. **Tokenization**
-  7. **Stopword Removal**
-  8. **Stemming**
-  9. **Lemmatization**
-  10. **Final Cleaned Text Output**
-* Includes word count, character count, readability score, and token frequency bar chart.
+### 1. Sentiment Analysis
+- Accepts user-provided text.
+- Classifies text into Positive, Negative, or Neutral sentiment.
+- Displays prediction confidence.
 
-### 4. 🏷️ Part-of-Speech (POS) Tagging
-* Integrates NLTK Perceptron POS tagger to classify the grammatical category of each token.
-* Maps technical Penn Treebank tags (`NNP`, `VBD`, `JJ`, `PRP`, etc.) to clear human-readable descriptions (e.g. *Proper Noun*, *Past Tense Verb*).
-* Accessible via UI tab or dedicated API: `POST /api/pos-tag/`.
+### 2. Emotion Detection
+- Identifies emotions expressed in text.
+- Supports Happiness, Love, Worry, Sadness, and Hate.
 
-### 5. 🔍 Named Entity Recognition (NER)
-* Identifies real-world named entities from natural text without destructive lowercasing.
-* Supports key categories: **PERSON**, **GPE/LOCATION**, **ORGANIZATION**, **DATE**, **TIME**, **MONEY**, **FACILITY**, and **PRODUCT**.
-* Gracefully handles cases with no entities with informative feedback (*"No named entities found in the given text."*).
-* Accessible via UI tab or dedicated API: `POST /api/ner/`.
+### 3. NLP Text Preprocessing
+- Converts text into lowercase.
+- Removes unnecessary punctuation and special characters.
+- Performs tokenization.
+- Removes stopwords.
+- Applies stemming and lemmatization.
 
-### 6. 🎮 Interactive Sentiment Quiz
-* Tests human sentiment discernment against trained model predictions.
-* 10 randomized real-world questions with difficulty selection.
-* Provides immediate feedback and contextual explanations for each classification.
+### 4. Interactive Sentiment Quiz
+- Provides an interactive quiz to test sentiment classification knowledge.
+- Displays feedback for answers.
 
-### 5. 🌓 Clean Academic UI & Dark/Light Mode
-* Clean, professional dashboard with key performance indicators.
-* Dark / Light mode toggle preserved in local storage.
-* Fully responsive layout built with Bootstrap.
-
----
+### 5. User-Friendly Interface
+- Simple and clean dashboard.
+- Easy-to-use text input.
+- Designed for academic learning and demonstration.
 
 ## 🛠️ Technology Stack
 
-| Component | Technology |
+| Category | Technologies |
 |---|---|
-| **Web Framework** | Python 3.10+, Django 6.0 |
-| **NLP & Machine Learning** | Scikit-learn, NLTK, VADER Lexicon, TextBlob, Pandas, NumPy |
-| **Frontend** | HTML5, CSS3, JavaScript (ES6+), Bootstrap, Chart.js, FontAwesome |
-| **Database** | SQLite3 |
+| Programming Language | Python |
+| Web Framework | Django 4.2.27 |
+| NLP Libraries | NLTK, TextBlob |
+| Machine Learning | Scikit-learn |
+| Data Processing | Pandas, NumPy |
+| Frontend | HTML, CSS, JavaScript |
+| Database | SQLite |
 
----
-
-## 📁 Project Structure
+## 📂 Project Structure
 
 ```text
 Text-Sentiment-and-Emotion-Analysis/
-├── README.md
-└── sentiment_emotion_analysis/
-    ├── manage.py
-    ├── text_emotion.csv              # Kaggle Emotion Dataset
-    ├── sentiment/                    # Core Sentiment & Preprocessing Module
-    │   ├── views.py
-    │   ├── urls.py
-    │   ├── nlp_utils.py              # Validation layer & thresholded inference
-    │   ├── sentiment_model_service.py
-    │   ├── dataset_service.py
-    │   └── templates/home/
-    │       ├── sentiment_type.html
-    │       ├── sentiment_import.html
-    │       ├── sentiment_import_result.html
-    │       ├── playground.html
-    │       └── quiz.html
-    ├── emotion/                      # Emotion routes (unified with sentiment)
-    │   ├── views.py
-    │   └── emotion_analysis_code.py
-    ├── sentiment_or_emotion/         # Main app, base templates & auth views
-    │   ├── views.py
-    │   ├── urls.py
-    │   └── templates/home/
-    │       ├── base.html
-    │       └── home.html
-    └── sentiment_emotion_analysis/   # Project settings & URL routing
-        ├── settings.py
-        └── urls.py
+│
+├── sentiment_emotion_analysis/
+│   ├── manage.py
+│   ├── sentiment/
+│   ├── emotion/
+│   ├── sentiment_or_emotion/
+│   └── sentiment_emotion_analysis/
+│
+└── README.md
 ```
 
----
+## 💻 Installation and Setup
 
-## 💻 How to Run in VS Code
+### Step 1: Clone the Repository
 
-### Step 1: Open the Project
-Clone or open the project folder in VS Code:
 ```bash
-git clone https://github.com/aachallll/Text-Sentiment-and-Emotion-Analysis.git
-```
-Or:
-```bash
-File -> Open Folder -> Text-Sentiment-and-Emotion-Analysis
+git clone https://github.com/Yashikaa24/Text-Sentiment-and-Emotion-Analysis.git
 ```
 
-### Step 2: Open Terminal in VS Code
-Press ``Ctrl + ` `` (or `Terminal -> New Terminal`).
+### Step 2: Open the Project Folder
 
-### Step 3: Navigate to the Django Directory
 ```bash
-cd sentiment_emotion_analysis
+cd Text-Sentiment-and-Emotion-Analysis
+```
+
+### Step 3: Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```bash
+.venv\Scripts\activate
 ```
 
 ### Step 4: Install Dependencies
-```bash
-pip install -r requirements.txt
-```
-*(Or install core packages: `pip install django textblob nltk scikit-learn pandas`)*
 
-Download required NLTK corpora (if prompted):
 ```bash
-python -c "import nltk; nltk.download('vader_lexicon'); nltk.download('stopwords'); nltk.download('words')"
+pip install django==4.2.27 nltk textblob scikit-learn pandas numpy
 ```
 
-### Step 5: Start the Development Server
+### Step 5: Apply Database Migrations
+
+Navigate to the folder containing `manage.py` and run:
+
+```bash
+python manage.py migrate
+```
+
+### Step 6: Run the Development Server
+
 ```bash
 python manage.py runserver
 ```
 
-### Step 6: Open the Application
-Open your web browser and visit:
-```
+### Step 7: Open in Browser
+
+Visit:
+
 http://127.0.0.1:8000/
-```
+
+## 🎯 Project Objective
+
+The main objective of this project is to demonstrate how NLP and Machine Learning can be used to understand human language, classify sentiments, and identify emotions from textual data.
+
+## 👩‍💻 Developer
+
+**Yashika Singh**
+
+B.Tech – Computer Science and Engineering (AI & ML)
+
+## 📌 Repository
+
+[Text Sentiment and Emotion Analysis – GitHub](https://github.com/Yashikaa24/Text-Sentiment-and-Emotion-Analysis)
+
+---
+
+*Developed as an academic NLP and Machine Learning project.*
